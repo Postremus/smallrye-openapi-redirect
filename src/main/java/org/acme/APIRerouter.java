@@ -24,8 +24,14 @@ public class APIRerouter {
             String originalPath = rc.request().path();
             String newPath = originalPath;
 
+            if (newPath.equals("/api/doc")) {
+                rc.response().putHeader("Location", "./").setStatusCode(301);
+                rc.end();
+                return;
+            }
+
             if (newPath.startsWith("/api/doc")) {
-                newPath = newPath.replaceFirst("/api/doc", "/q/swagger-ui");
+                newPath = newPath.replaceFirst("/api/doc", "/q/swagger-ui/");
             }
 
             // Normalize multiple slashes
